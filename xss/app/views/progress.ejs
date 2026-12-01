@@ -1,0 +1,26 @@
+<%- include("partials/header", { title, moduleName, level, secure, collectorUrl }) %>
+<h1>Challenge progress</h1>
+<p>Flags are fake HMAC-derived values. A practice detector or admin-bot callback can be submitted here.</p>
+<form action="/progress" method="post" class="form-card horizontal">
+  <label for="flag">Submit a flag</label>
+  <input id="flag" name="flag" placeholder="FLAG{module-level-xxxxxxxx}">
+  <button type="submit">Check flag</button>
+</form>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Module</th><% levels.forEach((item) => { %><th><%= item %></th><% }) %></tr></thead>
+    <tbody>
+      <% modules.forEach((moduleName) => { %>
+        <tr><th><%= moduleName %></th>
+          <% levels.forEach((item) => { const key = `${moduleName}:${item}`; %>
+            <td><%= solved.has(key) ? "Solved" : "—" %>
+              <% if (solved.has(key)) { %><details><summary>What you learned</summary><%= notes[moduleName] %></details><% } %>
+            </td>
+          <% }) %>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<p class="muted">The alert/prompt/print practice detector can be triggered from the browser console; use admin capture for realistic proof.</p>
+<%- include("partials/footer", { appUrl }) %>

@@ -1,0 +1,19 @@
+<%- include("partials/header", { title, moduleName, level, secure, collectorUrl }) %>
+<h1>Contact support</h1>
+<p>Send a fake support ticket. Only the lab admin bot can view submitted tickets.</p>
+<% if (submitted) { %><p class="success">Ticket submitted. The admin bot will review it on its next pass.</p><% } %>
+<form action="/blind/contact" method="post" class="form-card">
+  <label for="name">Name</label>
+  <input id="name" name="name" maxlength="240" required>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="text" maxlength="240" required>
+  <label for="message">Message</label>
+  <textarea id="message" name="message" maxlength="2000" required></textarea>
+  <button type="submit">Submit ticket</button>
+</form>
+<%- include("partials/hints", { hints, level }) %>
+<%- include("partials/code-panel", {
+  vulnerableCode: "res.send(`<dd>${ticket.email}</dd><dd>${ticket.message}</dd>`)",
+  secureCode: "res.render('ticket', { ticket }) // Escape every field\n// Admin cookie: HttpOnly + SameSite=Strict; remove JSONP."
+}) %>
+<%- include("partials/footer", { appUrl }) %>

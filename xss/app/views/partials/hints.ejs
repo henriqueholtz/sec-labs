@@ -1,0 +1,9 @@
+<details class="hints">
+  <summary>Hints (<%= level %> level)</summary>
+  <ol>
+    <% hints.forEach((hint, index) => { %>
+      <li class="hint hidden" data-hint="<%= index + 1 %>"><%= hint %></li>
+    <% }) %>
+  </ol>
+  <button type="button" class="hint-button">Reveal next hint</button>
+</details>

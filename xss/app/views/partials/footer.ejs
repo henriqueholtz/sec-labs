@@ -1,0 +1,16 @@
+  </main>
+  <footer>
+    <form id="report-form" class="inline-form">
+      <label for="report-url">Report a lab URL to the admin bot</label>
+      <input id="report-url" name="url" type="url" placeholder="<%= appUrl %>/..." required>
+      <button type="submit">Report</button>
+      <span id="report-status" role="status"></span>
+    </form>
+    <form id="reset-form" class="inline-form">
+      <button type="submit" class="quiet">Reset lab data</button>
+      <span id="reset-status" role="status"></span>
+    </form>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

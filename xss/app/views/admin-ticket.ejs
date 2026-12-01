@@ -1,0 +1,11 @@
+<%- include("partials/header", { title, moduleName, level, secure, collectorUrl }) %>
+<h1>Ticket #<%= ticket.id %></h1>
+<dl class="ticket-detail">
+  <dt>Name</dt><dd><%- ticket.nameOutput %></dd>
+  <dt>Email</dt><dd><%- ticket.emailOutput %></dd>
+  <dt>Message</dt><dd><%- ticket.messageOutput %></dd>
+  <dt>User-Agent</dt><dd><%- ticket.agentOutput %></dd>
+</dl>
+<p><a href="/admin/tickets?level=<%= level %>">Back to ticket queue</a></p>
+<%- include("partials/hints", { hints, level }) %>
+<%- include("partials/footer", { appUrl }) %>

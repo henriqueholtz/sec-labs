@@ -1,0 +1,13 @@
+<%- include("partials/header", { title, moduleName, level, secure, collectorUrl }) %>
+<h1>Admin ticket queue</h1>
+<p>This fake admin view is visited by the headless lab bot.</p>
+<% if (!tickets.length) { %><p class="muted">No tickets have been submitted.</p><% } %>
+<% tickets.forEach((ticket) => { %>
+  <article class="ticket">
+    <h2>Ticket #<%= ticket.id %> — <%- ticket.nameOutput %></h2>
+    <p><a href="/admin/tickets/<%= ticket.id %>?level=<%= level %>">Open ticket details</a></p>
+    <p><%- ticket.messageOutput %></p>
+  </article>
+<% }) %>
+<%- include("partials/hints", { hints, level }) %>
+<%- include("partials/footer", { appUrl }) %>

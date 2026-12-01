@@ -1,0 +1,17 @@
+{
+  "name": "xss-training-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deliberately vulnerable, localhost-only XSS training lab",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "cookie-parser": "^1.4.7",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2"
+  }
+}

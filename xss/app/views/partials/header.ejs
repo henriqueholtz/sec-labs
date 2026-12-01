@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · XSS Training Lab</title>
+  <link rel="stylesheet" href="/css/lab.css">
+  <script src="/js/lab.js" data-module="<%= moduleName %>" data-level="<%= level %>"></script>
+</head>
+<body data-module="<%= moduleName %>" data-level="<%= level %>">
+  <div class="warning">INTENTIONALLY VULNERABLE: DO NOT DEPLOY</div>
+  <header class="topbar">
+    <a class="brand" href="/">XSS Training Lab</a>
+    <nav aria-label="Lab modules">
+      <a href="/reflected/search">Reflected</a>
+      <a href="/stored/comments">Stored</a>
+      <a href="/dom">DOM</a>
+      <a href="/attribute">Attribute</a>
+      <a href="/blind/contact">Blind</a>
+      <a href="/progress">Progress</a>
+      <a href="<%= collectorUrl %>/">Collector</a>
+    </nav>
+    <form class="settings" action="/api/settings" method="post">
+      <label>Level
+        <select id="level-select" name="level">
+          <option value="low" <%= level === "low" ? "selected" : "" %>>Low</option>
+          <option value="medium" <%= level === "medium" ? "selected" : "" %>>Medium</option>
+          <option value="high" <%= level === "high" ? "selected" : "" %>>High</option>
+        </select>
+      </label>
+      <label><input id="secure-toggle" type="checkbox" name="secure" <%= secure ? "checked" : "" %>> Secure mode</label>
+    </form>
+  </header>
+  <main class="container">

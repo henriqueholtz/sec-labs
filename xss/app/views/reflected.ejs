@@ -1,0 +1,27 @@
+<%- include("partials/header", { title, moduleName, level, secure, collectorUrl }) %>
+<h1>Product search</h1>
+<p>Search the fictional catalog and inspect how the search term is reflected.</p>
+<form action="/reflected/search" method="get" class="form-card">
+  <label for="q">Search products</label>
+  <input id="q" name="q" value="<%= query %>">
+  <button type="submit">Search</button>
+</form>
+<% if (query) { %>
+  <section class="result-box">
+    <h2>Results for: <span id="search-results"><%- visibleQuery %></span></h2>
+    <% if (!secure && level === "high") { %>
+      <script>window.reflectedQuery = '<%- inlineQuery %>';</script>
+    <% } else if (secure) { %>
+      <script nonce="<%= nonce %>">window.reflectedQuery = <%- inlineQuery %>;</script>
+    <% } else { %>
+      <script>window.reflectedQuery = "";</script>
+    <% } %>
+    <p>0 products found for <strong><%- visibleQuery %></strong>.</p>
+  </section>
+<% } %>
+<%- include("partials/hints", { hints, level }) %>
+<%- include("partials/code-panel", {
+  vulnerableCode: "res.send(`<h1>Results for ${query}</h1>`)",
+  secureCode: "res.render('results', { query }) // EJS escaped interpolation encodes HTML\nconst jsValue = JSON.stringify(query)"
+}) %>
+<%- include("partials/footer", { appUrl }) %>

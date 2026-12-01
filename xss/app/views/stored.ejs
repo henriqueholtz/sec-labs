@@ -1,0 +1,27 @@
+<%- include("partials/header", { title, moduleName, level, secure, collectorUrl }) %>
+<h1>Community guestbook</h1>
+<p>Leave a note for the community. The admin bot reviews this page automatically.</p>
+<form action="/stored/comments" method="post" class="form-card">
+  <label for="author">Display name</label>
+  <input id="author" name="author" maxlength="120" value="Guest">
+  <label for="body">Comment</label>
+  <textarea id="body" name="body" maxlength="2000" required></textarea>
+  <button type="submit">Post comment</button>
+</form>
+<section>
+  <h2>Recent comments</h2>
+  <% if (!comments.length) { %><p class="muted">No comments yet.</p><% } %>
+  <% comments.forEach((comment) => { %>
+    <article class="comment">
+      <p class="comment-author"><%- comment.authorOutput %></p>
+      <div class="comment-body"><%- comment.bodyOutput %></div>
+      <small><%= comment.created_at %></small>
+    </article>
+  <% }) %>
+</section>
+<%- include("partials/hints", { hints, level }) %>
+<%- include("partials/code-panel", {
+  vulnerableCode: "res.send(`<article>${comment.body}</article>`)",
+  secureCode: "res.render('comments', { comment }) // EJS escaped interpolation encodes HTML\n// Or sanitize with a strict DOMPurify allowlist."
+}) %>
+<%- include("partials/footer", { appUrl }) %>

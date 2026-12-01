@@ -1,0 +1,20 @@
+<%- include("partials/header", { title, moduleName, level, secure, collectorUrl }) %>
+<h1>Public profile</h1>
+<p>Update your fake display name and website, then view the public card.</p>
+<form action="/attribute/profile" method="post" class="form-card">
+  <label for="display-name">Display name</label>
+  <input id="display-name" name="display_name" maxlength="240" value="<%- name %>">
+  <label for="website">Website</label>
+  <input id="website" name="website" maxlength="1000" value="<%= profile.website %>">
+  <button type="submit">Save profile</button>
+</form>
+<section class="profile-card">
+  <h2><%= profile.display_name %></h2>
+  <a id="profile-website" href="<%- website %>">Visit website</a>
+</section>
+<%- include("partials/hints", { hints, level }) %>
+<%- include("partials/code-panel", {
+  vulnerableCode: "res.send(`<input value=\"${name}\"><a href=\"${website}\">website</a>`)",
+  secureCode: "res.render('profile', { name, website }) // EJS escapes attributes\nconst href = allowHttpOrHttps(website) ? website : '#';"
+}) %>
+<%- include("partials/footer", { appUrl }) %>

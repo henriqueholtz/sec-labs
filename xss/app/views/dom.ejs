@@ -1,0 +1,15 @@
+<%- include("partials/header", { title, moduleName, level, secure, collectorUrl }) %>
+<h1>Welcome widget</h1>
+<p>This demo consumes a fragment, a Back link destination, and messages from embedded widgets.</p>
+<div class="widget" id="welcome-widget" data-level="<%= level %>" data-secure="<%= secure ? 'true' : 'false' %>" data-next="<%= next %>">
+  <p id="welcome-content">Welcome! The widget will display its message here.</p>
+  <a id="back-link" href="/">Back</a>
+</div>
+<p class="muted">High-level postMessage challenge: report <code>http://localhost:9000/attacker/</code> to the admin bot.</p>
+<%- include("partials/hints", { hints, level }) %>
+<%- include("partials/code-panel", {
+  vulnerableCode: "welcome.innerHTML = location.hash.slice(1);\nwindow.addEventListener('message', e => welcome.innerHTML = e.data);",
+  secureCode: "welcome.textContent = location.hash.slice(1);\nif (event.origin === expectedOrigin) welcome.textContent = event.data;\nif (/^https?:\\/\\//i.test(next)) back.href = next;"
+}) %>
+<script src="/js/dom-module.js" defer></script>
+<%- include("partials/footer", { appUrl }) %>

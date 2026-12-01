@@ -1,0 +1,43 @@
+services:
+  app:
+    build: ./app
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:${APP_PORT:-8080}"
+      - "127.0.0.1:${COLLECTOR_PORT:-9000}:${COLLECTOR_PORT:-9000}"
+    env_file: .env
+    volumes:
+      - labdata:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:${APP_PORT:-8080}/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  collector:
+    build: ./collector
+    network_mode: "service:app"
+    env_file: .env
+    volumes:
+      - labdata:/data
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+  bot:
+    build: ./bot
+    network_mode: "service:app"
+    env_file: .env
+    volumes:
+      - ./tests:/tests:ro
+    depends_on:
+      app:
+        condition: service_healthy
+      collector:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  labdata:

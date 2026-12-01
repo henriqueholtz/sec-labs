@@ -1,0 +1,22 @@
+<%- include("partials/header", { title, moduleName, level, secure, collectorUrl }) %>
+<section class="hero">
+  <p class="eyebrow">Local-only security training</p>
+  <h1>Cross-site scripting playground</h1>
+  <p>Practice five XSS contexts at three filter levels, then toggle Secure mode to compare context-aware defenses.</p>
+  <div class="callout danger"><strong>INTENTIONALLY VULNERABLE: DO NOT DEPLOY</strong><br>Use only on your own machine with Docker. All data and flags are fake.</div>
+  <p class="actions">
+    <a class="button" href="/reflected/search">Start with reflected XSS</a>
+    <a class="button secondary" href="/progress">View progress</a>
+  </p>
+</section>
+<section>
+  <h2>Modules</h2>
+  <div class="module-grid">
+    <a class="card" href="/reflected/search"><h3>1. Reflected</h3><p>Search results and HTML/JavaScript contexts.</p></a>
+    <a class="card" href="/stored/comments"><h3>2. Stored</h3><p>Guestbook content viewed by the admin bot.</p></a>
+    <a class="card" href="/dom"><h3>3. DOM-based</h3><p>Fragments, URL schemes, and postMessage.</p></a>
+    <a class="card" href="/attribute"><h3>4. Attribute</h3><p>Profile values in HTML attributes and URLs.</p></a>
+    <a class="card" href="/blind/contact"><h3>5. Blind</h3><p>Support tickets rendered only in admin views.</p></a>
+  </div>
+</section>
+<%- include("partials/footer", { appUrl }) %>
